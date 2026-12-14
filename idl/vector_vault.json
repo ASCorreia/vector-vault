@@ -1,0 +1,254 @@
+{
+  "address": "8PC7Z1SQLfjiCFd6CUo6dnW9jRZJgk6bE3HZ64FA6YTa",
+  "metadata": {
+    "name": "vector_vault",
+    "version": "0.1.0",
+    "spec": "0.1.0",
+    "description": "SOL vault whose only authority is an ML-DSA-44 Vector account"
+  },
+  "instructions": [
+    {
+      "name": "deposit",
+      "docs": [
+        "Move lamports into the vault. Anyone can deposit."
+      ],
+      "discriminator": [
+        242,
+        35,
+        198,
+        137,
+        82,
+        225,
+        242,
+        182
+      ],
+      "accounts": [
+        {
+          "name": "depositor",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "vault",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  118,
+                  97,
+                  117,
+                  108,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "vault.authority",
+                "account": "Vault"
+              }
+            ]
+          }
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "lamports",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "initialize",
+      "docs": [
+        "Create the vault of one ML-DSA-44 Vector account.",
+        "",
+        "The Vector account must sign, so this runs inside a Vector",
+        "`Passthrough`: creating a vault proves the key holder is live, and a",
+        "vault can never be pointed at a key nobody controls."
+      ],
+      "discriminator": [
+        175,
+        175,
+        109,
+        31,
+        13,
+        152,
+        155,
+        237
+      ],
+      "accounts": [
+        {
+          "name": "payer",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "authority",
+          "docs": [
+            "The ML-DSA-44 Vector account. Vector's `Passthrough` signs for it."
+          ],
+          "signer": true
+        },
+        {
+          "name": "vault",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  118,
+                  97,
+                  117,
+                  108,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "authority"
+              }
+            ]
+          }
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "withdraw",
+      "docs": [
+        "Move lamports out of the vault. Only the vault's Vector account can",
+        "authorise it, and the vault keeps its rent-exempt minimum.",
+        "",
+        "The verifier is checked again here, not only in `initialize`: a Vector",
+        "account can migrate to a key of another verifier and keep its address.",
+        "One that has left ML-DSA-44 cannot withdraw until it migrates back."
+      ],
+      "discriminator": [
+        183,
+        18,
+        70,
+        156,
+        148,
+        109,
+        161,
+        34
+      ],
+      "accounts": [
+        {
+          "name": "authority",
+          "docs": [
+            "The vault's Vector account. Vector's `Passthrough` signs for it."
+          ],
+          "signer": true,
+          "relations": [
+            "vault"
+          ]
+        },
+        {
+          "name": "vault",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  118,
+                  97,
+                  117,
+                  108,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "authority"
+              }
+            ]
+          }
+        },
+        {
+          "name": "destination",
+          "docs": [
+            "covers the whole transaction, so it commits to this address."
+          ],
+          "writable": true
+        }
+      ],
+      "args": [
+        {
+          "name": "lamports",
+          "type": "u64"
+        }
+      ]
+    }
+  ],
+  "accounts": [
+    {
+      "name": "Vault",
+      "discriminator": [
+        211,
+        8,
+        232,
+        43,
+        2,
+        152,
+        117,
+        119
+      ]
+    }
+  ],
+  "errors": [
+    {
+      "code": 6000,
+      "name": "AuthorityNotVector",
+      "msg": "The authority is not a finished account of the Vector program"
+    },
+    {
+      "code": 6001,
+      "name": "AuthorityNotMlDsa44",
+      "msg": "The authority's verifier is not the ML-DSA-44 verifier"
+    },
+    {
+      "code": 6002,
+      "name": "WrongAuthority",
+      "msg": "The authority is not this vault's authority"
+    },
+    {
+      "code": 6003,
+      "name": "InsufficientFunds",
+      "msg": "The vault does not hold that many lamports above its rent-exempt minimum"
+    }
+  ],
+  "types": [
+    {
+      "name": "Vault",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "authority",
+            "docs": [
+              "The Vector account that authorises withdrawals."
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          }
+        ]
+      }
+    }
+  ]
+}

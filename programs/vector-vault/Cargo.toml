@@ -1,0 +1,25 @@
+[package]
+name = "vector-vault"
+version = "0.1.0"
+description = "SOL vault whose only authority is an ML-DSA-44 Vector account"
+edition.workspace = true
+
+[lib]
+crate-type = ["cdylib", "lib"]
+name = "vector_vault"
+
+[features]
+default = []
+cpi = ["no-entrypoint"]
+no-entrypoint = []
+no-log-ix-name = []
+idl-build = ["anchor-lang/idl-build"]
+anchor-debug = []
+custom-heap = []
+custom-panic = []
+
+[dependencies]
+anchor-lang = "1.2.2"
+
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(target_os, values("solana"))'] }

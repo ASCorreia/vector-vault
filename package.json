@@ -1,0 +1,30 @@
+{
+  "name": "vector-vault",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Anchor vault controlled by an ML-DSA-44 key through Vector, with a web3.js v3 client",
+  "license": "MIT",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "validator": "./scripts/validator.sh",
+    "test": "tsx --test --test-reporter=spec tests/*.test.ts",
+    "demo": "tsx scripts/demo.ts",
+    "test:devnet": "RPC_URL=${RPC_URL:-https://api.devnet.solana.com} PAYER=${PAYER:-$HOME/.config/solana/id.json} npm test",
+    "demo:devnet": "RPC_URL=${RPC_URL:-https://api.devnet.solana.com} PAYER=${PAYER:-$HOME/.config/solana/id.json} npm run demo --"
+  },
+  "dependencies": {
+    "@blueshift-gg/vector": "file:vendor/blueshift-gg-vector-0.2.0-rc.1.tgz",
+    "@noble/hashes": "^1.7.0",
+    "@solana/web3.js": "3.2.1",
+    "@solana/web3.js-signature-schemes": "file:vendor/solana-web3.js-signature-schemes-0.0.0.tgz"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.9.3"
+  },
+  "engines": {
+    "node": "^22.22.2 || ^24.15.0 || >=26.0.0"
+  }
+}

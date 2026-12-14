@@ -1,0 +1,17 @@
+.anchor
+.DS_Store
+target
+**/*.rs.bk
+node_modules
+test-ledger
+.surfpool
+
+# Builds of Vector and its verifiers. They are deployed on devnet, so the repo
+# does not carry them.
+tests/fixtures/*.so
+
+# The deployer's own: rebuilding vendor/, idl/ and tests/fixtures/ from
+# upstream, deploying the programs, and publishing their IDLs.
+scripts/vendor.sh
+scripts/deploy-devnet.sh
+scripts/publish-idl-devnet.sh

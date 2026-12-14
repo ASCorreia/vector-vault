@@ -1,0 +1,35 @@
+[toolchain]
+anchor_version = "1.2.2"
+package_manager = "npm"
+
+[features]
+resolution = true
+skip-lint = false
+
+[programs.localnet]
+vector_vault = "8PC7Z1SQLfjiCFd6CUo6dnW9jRZJgk6bE3HZ64FA6YTa"
+
+[programs.devnet]
+vector_vault = "8PC7Z1SQLfjiCFd6CUo6dnW9jRZJgk6bE3HZ64FA6YTa"
+
+[provider]
+cluster = "localnet"
+wallet = "~/.config/solana/id.json"
+
+[scripts]
+test = "npm test"
+
+# `anchor test --validator legacy` copies Vector and its verifiers from devnet,
+# where this repo's builds of them are deployed (see scripts/lib.sh for where
+# the addresses come from).
+[test.validator]
+url = "https://api.devnet.solana.com"
+
+[[test.validator.clone]]
+address = "Adohrbe451wYmLKFWYjwZEoWwHrS8jqMkEk9tUJj2Zt3"
+
+[[test.validator.clone]]
+address = "KmknXjnHQLqvjj95G3EFsibyo1mjMfyaX5zDvcd19gz"
+
+[[test.validator.clone]]
+address = "52qi2NTXW1gEWVSvVBNK3NHoHuexGjyuqrvbLpPENdqL"
